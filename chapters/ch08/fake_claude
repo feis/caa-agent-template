@@ -1,0 +1,15 @@
+#!/bin/bash
+if [ "$1" = "--resume" ]; then
+  id=$2
+  [ -f ~/.fake-claude/$id ] || { echo "找不到對話 ${id}"; exit 1; }
+  echo "（接回對話 ${id}）"; cat ~/.fake-claude/$id
+else
+  id=$(python3 -c "import uuid; print(uuid.uuid4())"); mkdir -p ~/.fake-claude; touch ~/.fake-claude/$id
+fi
+hook() { echo "{\"hook_event_name\": \"$1\", \"session_id\": \"$id\", \"cwd\": \"$PWD\"}" \
+  | python3 ~/agent/herd.py hook; }
+hook SessionStart
+while read -r -p "> " line; do
+  [ "$line" = "/exit" ] && { hook SessionEnd; exit 0; }
+  echo "> $line" >> ~/.fake-claude/$id; echo "收到：$line" | tee -a ~/.fake-claude/$id
+done

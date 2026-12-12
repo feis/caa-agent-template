@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    env_file: bot.env
+    volumes:
+      - ./bot-home:/app/bot-home
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"

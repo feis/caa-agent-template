@@ -1,0 +1,10 @@
+[Service]
+WorkingDirectory=%h/agent
+EnvironmentFile=%h/agent/bot.env
+Environment=BOT_HOME=%h/agent/bot-home
+ExecStart=/usr/bin/python3 -u bot.py telegram
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

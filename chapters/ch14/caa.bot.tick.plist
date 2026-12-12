@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>caa.bot.tick</string>
+  <key>ProgramArguments</key><array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>set -a; . ./bot.env; exec /usr/bin/python3 -u bot.py tick</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/你/agent</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>BOT_HOME</key><string>/Users/你/agent/bot-home</string>
+  </dict>
+  <key>StartCalendarInterval</key><dict>
+    <key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key><string>/Users/你/agent/tick.log</string>
+  <key>StandardErrorPath</key><string>/Users/你/agent/tick.log</string>
+</dict>
+</plist>
