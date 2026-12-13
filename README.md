@@ -2,24 +2,20 @@
 
 這是課程「駕馭程式代理人進階：擁有專屬的 AI 代理」的學員檔案。整個資料夾就是你的工作資料夾 `~/agent`。
 
-## 拿到檔案
+## 上課怎麼用
 
-二選一：
+上課不用在自己電腦裝任何軟體，全部在 GitHub Codespaces 裡做（瀏覽器打開就是一台裝好的 Linux）：
 
-```sh
-git clone https://github.com/feis/caa-agent-template.git ~/agent
-```
+1. 登入 GitHub，打開 github.com/settings/codespaces，把 Default idle timeout 改成 240，按 Save。
+2. 回到這個 repo，按綠色的 Code → Codespaces → 旁邊三個點 → New with options。
+3. 選項頁會問 LLM_API_KEY、LLM_BASE_URL、LLM_MODEL 三個值，照第 1 章投影片填，按 Create codespace。
+4. 等它裝好（終端機最後印出「設定完成。」）。tmux、Python、Claude Code、OpenCode、沙箱都已經裝好，`~/agent` 就是這個資料夾。
 
-或在 GitHub 頁面按 Code → Download ZIP，解開後把資料夾改名、放到家目錄成為 `~/agent`。
+金鑰只存在 codespace 裡的 `~/.config/caa/key`（權限 600），不會進這個 repo。
 
-## 要裝的
+## 課後想裝在自己電腦
 
-第一次上課開頭，大家一起現場安裝，不用先在家裝。帶自己的電腦來，Mac、Windows（用 WSL2）、Linux 都可以。照第 1 章的安裝頁裝好：
-
-- tmux 3.4 以上（`tmux -V`）
-- Python 3.10 以上（`python3 --version`）
-- Claude Code、OpenCode，至少裝一個（官方安裝指令）
-- Linux 與 WSL2 另裝 bubblewrap（第 10 章的沙箱用）
+要讓助理下課後一直在（排程叫醒、手機隨時找得到），要一台一直開著的機器。照第 14 章最後的選讀指南在自己電腦上裝：Mac 用 Homebrew 裝 tmux 與 Python 3.10 以上；Windows 先開 WSL2；Linux 另裝 bubblewrap。
 
 ## 裡面有什麼
 
@@ -34,6 +30,6 @@ git clone https://github.com/feis/caa-agent-template.git ~/agent
 
 ## 金鑰
 
-金鑰放在 `~/.config/caa/key`（權限 600，只有自己讀得到），照第 1 章的投影片建，OpenCode 與 `bot.py` 都從那裡讀。不要寫進這個資料夾裡的任何程式，也不要 `export` 在終端機的設定檔裡。
+金鑰放在 `~/.config/caa/key`（權限 600，只有自己讀得到）。在 codespace 裡，建的時候填的 LLM_API_KEY 會自動寫成這個檔；課後裝在自己電腦，照第 14 章選讀指南自己建。OpenCode 與 `bot.py` 都從那裡讀。不要寫進這個資料夾裡的任何程式。
 
 第 14 章要常駐時會建 `bot.env`（`.gitignore` 已經擋掉，不會被提交）。在自己的電腦上，裡面的 `LLM_API_KEY=` 留空，金鑰照樣從 `~/.config/caa/key` 讀；只有在容器裡跑才要填。`chapters/ch14/bot.env.example` 是格式範例，裡面沒有真的金鑰。

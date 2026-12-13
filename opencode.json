@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "course/default",
+  "providers": {
+    "course": {
+      "name": "課堂模型",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "{env:LLM_BASE_URL}",
+        "apiKey": "{file:~/.config/caa/key}"
+      },
+      "models": { "default": { "modelID": "{env:LLM_MODEL}" } }
+    }
+  }
+}

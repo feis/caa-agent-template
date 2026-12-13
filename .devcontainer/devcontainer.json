@@ -1,0 +1,33 @@
+{
+  // 課堂用的 codespace 設定（#2473，12/13 起課堂不在學員電腦裝軟體）。沒有在真的 codespace 上跑過（#2480 不實跑）。
+  // ~/agent 指到這個 repo，投影片上的 ~/agent/herd.py、cp ~/agent/chapters/chNN/... 都不用改。
+  // 金鑰：建 codespace 時填 LLM_API_KEY，setup.sh 寫成 ~/.config/caa/key（跟本機版同一個檔）。
+  // privileged：bot.py 用 bwrap 開命名空間、掛 /proc，容器預設的 seccomp、AppArmor 與 /proc 遮罩會擋
+  // （Docker 上的紀錄：只放寬 seccomp 時 Can't mount proc）。spec 的 privileged 屬性，docker-in-docker feature 在 Codespaces 也用它。
+  // 只影響這個學員自己的容器。12/13 靜態核對報告：scratchpad/doccheck/report.md（主工作階段整理進 docs/codespace-risks.md）。
+  // waitFor：等 setup.sh 跑完才讓學員連上，避免太早開的終端機找不到 claude。
+  // Ctrl-b：VS Code 預設是切換側邊欄，會吃掉 tmux 的前綴鍵，只把這一個快捷鍵讓給終端機。
+  "name": "caa 進階課",
+  "image": "mcr.microsoft.com/devcontainers/python:3-trixie",
+  "privileged": true,
+  "postCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/setup.sh",
+  "postStartCommand": "sudo service cron start",
+  "waitFor": "postCreateCommand",
+  "forwardPorts": [5250],
+  "secrets": {
+    "LLM_API_KEY": { "description": "模型的金鑰：自己的 Google AI Studio 金鑰，或 COOL 課程頁的備用值" },
+    "LLM_BASE_URL": { "description": "模型的網址，照第 1 章投影片或 COOL 課程頁" },
+    "LLM_MODEL": { "description": "型號名，照第 1 章投影片或 COOL 課程頁" }
+  },
+  "portsAttributes": {
+    "5250": { "label": "herd 狀態板", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": {
+      "settings": {
+        "terminal.integrated.commandsToSkipShell": ["-workbench.action.toggleSidebarVisibility"]
+      }
+    }
+  }
+}
