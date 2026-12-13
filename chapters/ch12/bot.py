@@ -153,7 +153,7 @@ def sandboxed(parts):                 # 只准寫助理的資料夾、不准連�
         return ["sandbox-exec", "-p", rule] + parts
     if os.path.exists("/usr/bin/bwrap"):                 # Linux 要先裝 bubblewrap
         return ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev",
-                "--tmpfs", str(HOME),                              # 家目錄換成空的
+                "--tmpfs", str(HOME), "--tmpfs", str((HOME / "agent").resolve().parent),  # 家目錄、~/agent 所在的上層都換成空的
                 "--ro-bind-try", sys.base_prefix, sys.base_prefix,  # Python 本身照樣讀
                 "--bind", str(WORKSPACE), str(WORKSPACE),
                 "--remount-ro", str(HOME),                         # 換上的空家目錄也不准寫

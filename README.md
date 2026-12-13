@@ -8,10 +8,13 @@
 
 1. 登入 GitHub，打開 github.com/settings/codespaces，把 Default idle timeout 改成 240，按 Save。
 2. 回到這個 repo，按綠色的 Code → Codespaces → 旁邊三個點 → New with options。
-3. 選項頁會問 LLM_API_KEY、LLM_BASE_URL、LLM_MODEL 三個值，照第 1 章投影片填，按 Create codespace。
+3. 選項頁會問 LLM_BASE_URL、LLM_MODEL 兩個值（網址、型號），照第 1 章投影片填，按 Create codespace。
 4. 等它裝好（終端機最後印出「設定完成。」）。tmux、Python、Claude Code、OpenCode、沙箱都已經裝好，`~/agent` 就是這個資料夾。
+5. 照第 1 章把金鑰寫進 `~/.config/caa/key`。
 
-金鑰只存在 codespace 裡的 `~/.config/caa/key`（權限 600），不會進這個 repo。
+下次回來，到 github.com/codespaces 點原本那一台，不要再建新的，檔案都在原本那一台裡。
+
+金鑰只存在 codespace 裡的 `~/.config/caa/key`（權限 600），不放 secret，也不會進這個 repo。
 
 ## 課後想裝在自己電腦
 
@@ -30,6 +33,6 @@
 
 ## 金鑰
 
-金鑰放在 `~/.config/caa/key`（權限 600，只有自己讀得到）。在 codespace 裡，建的時候填的 LLM_API_KEY 會自動寫成這個檔；課後裝在自己電腦，照第 14 章選讀指南自己建。OpenCode 與 `bot.py` 都從那裡讀。不要寫進這個資料夾裡的任何程式。
+金鑰放在 `~/.config/caa/key`（權限 600，只有自己讀得到）。在 codespace 裡照第 1 章建；課後裝在自己電腦，照第 14 章選讀指南建。換金鑰就重寫這個檔。OpenCode 與 `bot.py` 都從那裡讀。不要寫進這個資料夾裡的任何程式。
 
 第 14 章要常駐時會建 `bot.env`（`.gitignore` 已經擋掉，不會被提交）。在自己的電腦上，裡面的 `LLM_API_KEY=` 留空，金鑰照樣從 `~/.config/caa/key` 讀；只有在容器裡跑才要填。`chapters/ch14/bot.env.example` 是格式範例，裡面沒有真的金鑰。
