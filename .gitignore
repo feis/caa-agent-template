@@ -1,0 +1,29 @@
+# 金鑰放在 ~/.config/caa/key，不在這個資料夾；容器才用的 bot.env 也不進 git（含編輯器留下的副本）
+bot.env*
+.bot.env*
+*.env
+.envrc
+!bot.env.example
+# Claude Code 本機設定可能記下帶金鑰的指令
+.claude/settings.local.json
+# 第 14 章的備份是 bot-home 的壓縮檔
+backups/
+*.tar.gz
+*.tgz
+agent.zip
+# course.py setup、hooks 在每台電腦寫的設定，裡面是這台電腦的路徑
+opencode.json
+.claude/settings.json
+.opencode/
+# 助理的資料夾與日誌、第 15 章評測的紀錄
+bot-home/
+eval-runs/
+# course.py update 換下來的舊檔
+old-course/
+*.log
+*.err
+tick.cron
+# Python
+__pycache__/
+*.pyc
+.DS_Store

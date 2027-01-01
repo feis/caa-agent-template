@@ -1,0 +1,28 @@
+{
+  // 選用的 codespace 設定：不能在自己電腦裝軟體的人用。照官方文件寫，還沒有在真的 codespace 上跑過。
+  // ~/agent 指到這個 repo，投影片上的 ~/agent/herd.py、cp ~/agent/chapters/chNN/... 都不用改。
+  // 金鑰、網址、型號都不放 secret：學員照第 1 章打 python3 course.py setup，跟自己的電腦同一套。
+  // privileged：bot.py 用 bwrap 開命名空間、掛 /proc，容器預設的 seccomp、AppArmor 與 /proc 遮罩會擋
+  // （Docker 上的紀錄：只放寬 seccomp 時 Can't mount proc）。spec 的 privileged 屬性，docker-in-docker feature 在 Codespaces 也用它。
+  // 只影響你自己的這個容器。
+  // waitFor：等 setup.sh 跑完才讓學員連上，避免太早開的終端機找不到 claude。
+  // Ctrl-b：VS Code 預設是切換側邊欄，會吃掉 tmux 的前綴鍵，只把這一個快捷鍵讓給終端機。
+  "name": "caa 進階課",
+  "image": "mcr.microsoft.com/devcontainers/python:3-trixie",
+  "privileged": true,
+  "postCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/setup.sh",
+  "postStartCommand": "sudo service cron start",
+  "waitFor": "postCreateCommand",
+  "forwardPorts": [5250],
+  "portsAttributes": {
+    "5250": { "label": "herd 狀態板", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": {
+      "settings": {
+        "terminal.integrated.commandsToSkipShell": ["-workbench.action.toggleSidebarVisibility"]
+      }
+    }
+  }
+}
